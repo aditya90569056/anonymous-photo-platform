@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Photo - RateMyMate</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    <!-- StarChart typography: Fredoka, DM Sans, Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Space+Mono&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">RateMyMate</a>
+
+            <div class="nav-links">
+                <span id="visitorId" class="text-light small">Loading visitor...</span>
+                <a href="/search.html" class="btn btn-outline-light btn-sm">Search</a>
+                <a id="myProfileLink" href="/profile.html" class="btn btn-outline-light btn-sm">My Profile</a>
+                <a href="/upload.html" class="btn btn-primary btn-sm">Upload Photo</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="mb-4">
+                    <h1 class="mb-2">Upload a photo</h1>
+                    <p class="text-secondary mb-0">JPEG, PNG, or WebP. Maximum size: 5 MB.</p>
+                </div>
+
+                <div id="uploadMessage" class="alert d-none" role="alert"></div>
+
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <form id="uploadForm" novalidate>
+                            <div class="mb-3">
+                                <label for="photoInput" class="form-label">Photo file</label>
+                                <input class="form-control" type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="captionInput" class="form-label">Caption (optional)</label>
+                                <textarea id="captionInput" class="form-control" rows="3" maxlength="200" placeholder="Write a short caption..."></textarea>
+                                <div class="form-text">Up to 200 characters.</div>
+                            </div>
+
+                            <div class="mb-3 d-none" id="progressWrap">
+                                <label class="form-label">Upload progress</label>
+                                <div class="progress" role="progressbar" aria-label="Upload progress">
+                                    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" data-progress="0">0%</div>
+                                </div>
+                                <div id="progressText" class="small text-secondary mt-2"></div>
+                            </div>
+
+                            <button id="uploadBtn" type="submit" class="btn btn-primary">Upload photo</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="mb-0">My uploaded photos</h2>
+                            <button id="refreshPhotosBtn" type="button" class="btn btn-outline-secondary btn-sm">Refresh</button>
+                        </div>
+                        <div id="myPhotosList" class="row g-3">
+                            <div class="text-secondary">Loading your photos...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/upload.js"></script>
+</body>
+</html>
