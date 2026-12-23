@@ -1,0 +1,811 @@
+/* =========================================================
+   StarChart Design System — RateMyMate
+   Reference: starchart-DESIGN.md (exact tokens & components)
+   ========================================================= */
+
+:root {
+    /* Colors (exact reference hex values) */
+    --deep-space: #1E1B4B;
+    --surface-base: #1E1B4B;
+    --surface-raised: #2E2A6E;
+    --surface-sunken: #141136;
+    --surface-overlay: #3D3890;
+    --nebula: #A78BFA;
+    --star: #FDE047;
+    --success: #4ADE80;
+    --warning: #FBBF24;
+    --error: #F87171;
+    --info: #60A5FA;
+    --locked: #8B82C3;
+
+    /* Semantic content tokens (reference names, Nebula-derived, >=4.5:1 contrast) */
+    --content-primary: #FFFFFF;
+    --content-secondary: #DDD6FE;
+    --content-tertiary: #C4B5FD;
+    --default-border: #4B4499;
+
+    /* Typography */
+    --font-headline: "Fredoka", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Space Mono", monospace;
+
+    /* Spacing (8px base unit) */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 16px;
+    --sp-4: 24px;
+    --sp-5: 32px;
+    --sp-6: 48px;
+    --sp-7: 64px;
+    --sp-8: 96px;
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+    --radius-circle: 50%;
+
+    /* Elevation / glows */
+    --glow-nebula-sm: 0 0 8px rgba(167, 139, 250, 0.30);
+    --glow-nebula-md: 0 0 16px rgba(167, 139, 250, 0.40);
+    --glow-nebula-lg: 0 0 32px rgba(167, 139, 250, 0.50);
+    --glow-star-sm: 0 0 8px rgba(253, 224, 71, 0.35);
+    --glow-star-md: 0 0 16px rgba(253, 224, 71, 0.50);
+    --glow-star-lg: 0 0 32px rgba(253, 224, 71, 0.60);
+    --glow-error-sm: 0 0 8px rgba(248, 113, 113, 0.30);
+    --glow-error-md: 0 0 12px rgba(248, 113, 113, 0.40);
+
+    /* Tints */
+    --nebula-tint-8: rgba(167, 139, 250, 0.08);
+    --nebula-tint-10: rgba(167, 139, 250, 0.10);
+    --nebula-tint-15: rgba(167, 139, 250, 0.15);
+}
+
+/* =========================================================
+   Base & backdrop
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--surface-base);
+    background-image:
+        radial-gradient(ellipse 700px 420px at 12% 0%, rgba(167, 139, 250, 0.16), transparent 70%),
+        radial-gradient(ellipse 600px 380px at 92% 22%, rgba(167, 139, 250, 0.11), transparent 72%),
+        radial-gradient(circle at 22% 78%, rgba(253, 224, 71, 0.04) 0 1px, transparent 2px),
+        radial-gradient(circle at 68% 44%, rgba(253, 224, 71, 0.04) 0 1px, transparent 2px),
+        radial-gradient(circle at 84% 88%, rgba(253, 224, 71, 0.04) 0 1px, transparent 2px);
+    background-attachment: fixed;
+    color: var(--content-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Exact typography hierarchy */
+h1, .h1, .display-6 {
+    font-family: var(--font-headline);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--content-primary);
+}
+h2, .h2 {
+    font-family: var(--font-headline);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--content-primary);
+}
+h3, .h3 {
+    font-family: var(--font-headline);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--content-primary);
+}
+h4, .h4 {
+    font-family: var(--font-headline);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--content-primary);
+}
+small, .small {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.tiny {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.form-text {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--content-tertiary);
+    margin-top: var(--sp-1);
+}
+.mono, .nav-public-id, .visitor-id-chip {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.text-secondary { color: var(--content-secondary) !important; }
+.text-light { color: var(--content-primary) !important; }
+.text-warning { color: var(--warning) !important; }
+.text-danger { color: var(--error) !important; }
+a { color: var(--nebula); }
+a:hover { color: var(--content-secondary); }
+
+:focus-visible {
+    outline: 2px solid var(--nebula);
+    outline-offset: 2px;
+    box-shadow: var(--glow-nebula-sm);
+}
+
+/* =========================================================
+   Navigation
+   ========================================================= */
+
+.navbar.bg-dark {
+    background-color: var(--deep-space) !important;
+    border-bottom: 1px solid var(--default-border);
+    padding-top: var(--sp-2);
+    padding-bottom: var(--sp-2);
+}
+.navbar .navbar-brand {
+    font-family: var(--font-headline);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--content-primary) !important;
+    margin-right: var(--sp-3);
+}
+.navbar .navbar-brand::before {
+    content: "✦";
+    color: var(--star);
+    margin-right: var(--sp-2);
+}
+.navbar .navbar-brand:hover {
+    text-shadow: var(--glow-nebula-sm);
+}
+#visitorId {
+    min-width: 0;
+    color: var(--content-secondary);
+}
+.navbar .nav-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 6px var(--sp-3);
+    border: 1px solid var(--default-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-sunken);
+    text-decoration: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.navbar .nav-profile-link:hover {
+    border-color: var(--nebula);
+    box-shadow: var(--glow-nebula-sm);
+    text-decoration: none !important;
+}
+.navbar .nav-profile-link .nav-nickname {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--content-primary);
+}
+.navbar .nav-profile-link .nav-public-id.text-white-50 {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--content-tertiary) !important;
+}
+.nav-public-id { font-size: 14px; }
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   Buttons (exact variants, sizes, states & hover glows)
+   ========================================================= */
+
+.btn {
+    --btn-bg: transparent;
+    --btn-color: var(--content-primary);
+    --btn-border: 2px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    height: 40px;
+    padding: 10px 24px;
+    border: var(--btn-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease,
+                filter 150ms ease, box-shadow 150ms ease;
+}
+.btn-sm {
+    height: 32px;
+    padding: 6px 16px;
+    font-size: 14px;
+}
+.btn-lg {
+    height: 48px;
+    padding: 14px 32px;
+    font-size: 18px;
+}
+
+/* Primary (Star Yellow) */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary:not(:disabled):not(.disabled):active {
+    --btn-bg: var(--star);
+    --btn-color: var(--deep-space);
+    --btn-border: 2px solid transparent;
+    background-color: var(--star);
+    color: var(--deep-space);
+    border-color: transparent;
+}
+.btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: var(--glow-star-sm);
+}
+.btn-primary:active:not(:disabled) {
+    filter: brightness(0.92);
+    box-shadow: none;
+}
+
+/* Secondary (Nebula) */
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-light,
+.btn-outline-info {
+    --btn-bg: transparent;
+    --btn-color: var(--nebula);
+    --btn-border: 2px solid var(--nebula);
+    background-color: transparent;
+    color: var(--nebula);
+    border-color: var(--nebula);
+}
+.btn-outline-primary:hover:not(:disabled),
+.btn-outline-secondary:hover:not(:disabled),
+.btn-outline-light:hover:not(:disabled),
+.btn-outline-info:hover:not(:disabled),
+.btn-outline-primary:focus:not(:disabled),
+.btn-outline-secondary:focus:not(:disabled) {
+    background-color: var(--nebula-tint-15);
+    color: var(--content-primary);
+    border-color: var(--nebula);
+    box-shadow: var(--glow-nebula-sm);
+}
+.btn-outline-primary:active:not(:disabled),
+.btn-outline-secondary:active:not(:disabled) {
+    background-color: rgba(167, 139, 250, 0.22);
+    box-shadow: none;
+}
+
+/* Ghost */
+.btn-link,
+.btn-link:hover,
+.btn-link:focus {
+    background-color: transparent;
+    color: var(--content-secondary);
+    border-color: transparent;
+    box-shadow: none;
+    text-decoration: none;
+}
+.btn-link:hover:not(:disabled) {
+    background-color: var(--nebula-tint-10);
+    color: var(--content-primary);
+}
+a.btn.btn-link.p-0 {
+    padding: 4px 12px !important;
+    height: 32px;
+}
+
+/* Destructive (only for truly irreversible delete actions) */
+.btn-danger,
+.btn-outline-danger,
+.btn-link.text-danger {
+    --btn-bg: var(--error);
+    --btn-color: #FFFFFF;
+    --btn-border: 2px solid transparent;
+    background-color: var(--error);
+    color: #FFFFFF;
+    border-color: transparent;
+}
+.btn-danger:hover:not(:disabled),
+.btn-outline-danger:hover:not(:disabled),
+.btn-link.text-danger:hover:not(:disabled) {
+    filter: brightness(1.08);
+    color: #FFFFFF;
+    box-shadow: var(--glow-error-md);
+}
+.btn-danger:active:not(:disabled),
+.btn-outline-danger:active:not(:disabled) {
+    filter: brightness(0.92);
+    box-shadow: none;
+}
+
+/* Disabled */
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none !important;
+    filter: none !important;
+    background-color: var(--btn-bg);
+}
+.btn-link:disabled:hover {
+    background-color: transparent;
+}
+
+/* =========================================================
+   Cards (Default + Elevated)
+   ========================================================= */
+
+.card,
+.card.shadow-sm {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--default-border) !important;
+    border-radius: var(--radius-lg);
+    color: var(--content-primary);
+    box-shadow: none !important;
+    overflow: hidden;
+}
+.card-body {
+    padding: var(--sp-4);
+}
+.card.shadow-sm:not(.photo-card):hover {
+    border-color: var(--nebula);
+    box-shadow: var(--glow-nebula-sm) !important;
+}
+.card-footer.bg-white {
+    background-color: transparent !important;
+    border-top: none;
+    padding: 0 var(--sp-4) var(--sp-4);
+}
+
+/* Elevated (Achievement) photo card: star border + star glow, never nebula glow */
+.photo-card,
+.photo-card.shadow-sm {
+    border: 1px solid var(--star) !important;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glow-star-md) !important;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.photo-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-star-lg) !important;
+}
+
+/* Hero panel: nebula glow only */
+.hero-panel {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--default-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6) var(--sp-4);
+    box-shadow: var(--glow-nebula-lg);
+    background-image: radial-gradient(ellipse 500px 220px at 50% 0%, rgba(167, 139, 250, 0.18), transparent 75%);
+}
+.hero-panel p {
+    color: var(--content-secondary);
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Page section headers */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-3);
+    flex-wrap: wrap;
+}
+.section-heading p {
+    color: var(--content-secondary);
+    margin-bottom: 0;
+}
+
+/* Images */
+.photo-thumb {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background-color: var(--surface-sunken);
+}
+.search-photo-thumb {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    background-color: var(--surface-sunken);
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================================
+   Inputs, labels & forms
+   ========================================================= */
+
+.form-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--content-secondary);
+    margin-bottom: 6px;
+}
+.form-control,
+.form-select {
+    background-color: var(--surface-sunken);
+    color: var(--content-primary);
+    border: 2px solid var(--default-border);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    box-shadow: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.form-control::placeholder {
+    color: var(--content-tertiary);
+    opacity: 1;
+}
+.form-control:hover:not(:disabled):not(:focus),
+.form-select:hover:not(:disabled):not(:focus) {
+    border-color: var(--nebula);
+}
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--surface-sunken);
+    color: var(--content-primary);
+    border-color: var(--nebula);
+    box-shadow: var(--glow-nebula-sm);
+}
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--surface-sunken);
+    color: var(--content-primary);
+    border-color: var(--default-border);
+    opacity: 0.4;
+}
+.form-control.is-invalid {
+    border-color: var(--error);
+    box-shadow: var(--glow-error-sm);
+}
+.form-control[type="file"] {
+    padding: 10px 16px;
+    color: var(--content-primary);
+}
+.form-control[type="file"]::file-selector-button {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--nebula);
+    background-color: transparent;
+    border: 2px solid var(--nebula);
+    border-radius: var(--radius-pill);
+    padding: 4px 14px;
+    margin-right: var(--sp-3);
+    cursor: pointer;
+}
+.form-control[type="file"]::file-selector-button:hover {
+    background-color: var(--nebula-tint-15);
+    box-shadow: var(--glow-nebula-sm);
+}
+.form-text {
+    color: var(--content-tertiary);
+}
+.input-group {
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+}
+.input-group > .form-control,
+.input-group > .form-select,
+.input-group > .form-control:not(:last-child),
+.input-group-lg > .form-control {
+    flex: 1 1 220px;
+    border-radius: var(--radius-md) !important;
+    font-size: 16px;
+    padding: 10px 16px;
+}
+.input-group > .btn {
+    flex: 0 0 auto;
+    border-radius: var(--radius-pill);
+}
+
+/* Progress (upload) — CSP-safe discrete progress steps */
+.progress {
+    height: var(--sp-2);
+    background-color: var(--surface-sunken);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+.progress-bar {
+    background-color: var(--nebula);
+    color: var(--deep-space);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: var(--glow-nebula-sm);
+    width: 0%;
+    transition: width 200ms ease;
+}
+.progress-bar[data-progress="10"] { width: 10%; }
+.progress-bar[data-progress="70"] { width: 70%; }
+.progress-bar[data-progress="100"] { width: 100%; }
+
+/* =========================================================
+   Alerts (feedback states)
+   ========================================================= */
+
+.alert {
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid transparent;
+    margin-bottom: var(--sp-4);
+}
+.alert-success {
+    background-color: rgba(74, 222, 128, 0.20);
+    color: var(--success);
+    border-color: rgba(74, 222, 128, 0.45);
+}
+.alert-warning {
+    background-color: rgba(251, 191, 36, 0.20);
+    color: var(--warning);
+    border-color: rgba(251, 191, 36, 0.45);
+}
+.alert-danger {
+    background-color: rgba(248, 113, 113, 0.20);
+    color: var(--error);
+    border-color: rgba(248, 113, 113, 0.45);
+}
+.alert-info {
+    background-color: rgba(96, 165, 250, 0.20);
+    color: var(--info);
+    border-color: rgba(96, 165, 250, 0.45);
+}
+
+/* =========================================================
+   Chips, badges & visitor IDs
+   ========================================================= */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 4px 14px;
+    border: 1px solid var(--default-border);
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--content-secondary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.chip.active,
+.chip:hover {
+    background-color: var(--nebula);
+    border-color: var(--nebula);
+    color: #FFFFFF;
+    box-shadow: var(--glow-nebula-sm);
+}
+.visitor-id-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-sunken);
+    border: 1px solid var(--default-border);
+    color: var(--content-tertiary);
+}
+.badge,
+.badge.bg-secondary {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    background-color: rgba(251, 191, 36, 0.20);
+    color: var(--warning);
+}
+.status-open,
+.badge.status-open {
+    background-color: rgba(251, 191, 36, 0.20);
+    color: var(--warning);
+}
+.status-reviewed,
+.status-resolved,
+.badge.status-reviewed {
+    background-color: rgba(74, 222, 128, 0.20);
+    color: var(--success);
+}
+.status-dismissed,
+.badge.status-dismissed {
+    background-color: rgba(248, 113, 113, 0.20);
+    color: var(--error);
+}
+.status-locked,
+.badge.status-locked {
+    background-color: rgba(139, 130, 195, 0.20);
+    color: var(--locked);
+}
+
+/* =========================================================
+   Lists (reports, comments)
+   ========================================================= */
+
+.list-group {
+    background-color: transparent;
+}
+.list-group-item,
+.list-group.list-group-flush > .list-group-item {
+    background-color: transparent;
+    color: var(--content-primary);
+    border: none;
+    border-top: 1px solid var(--default-border);
+    padding: 12px 16px;
+    transition: background-color 150ms ease;
+}
+.list-group-item:hover {
+    background-color: var(--nebula-tint-8);
+}
+.list-group-item.active {
+    background-color: var(--nebula-tint-15);
+}
+[data-comment-item] {
+    border-bottom: 1px solid var(--default-border);
+    padding: 12px 16px;
+    margin-left: -16px;
+    margin-right: -16px;
+    transition: background-color 150ms ease;
+}
+[data-comment-item]:hover {
+    background-color: var(--nebula-tint-8);
+}
+.comment-body {
+    line-height: 1.5;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--content-primary);
+}
+[data-comment-status] {
+    color: var(--content-secondary);
+}
+[data-comment-status].text-danger {
+    color: var(--error);
+}
+
+/* =========================================================
+   Rating controls (star-yellow highlights + achievement burst)
+   ========================================================= */
+
+@keyframes star-burst {
+    0%   { box-shadow: var(--glow-star-lg); transform: scale(1.08); }
+    100% { box-shadow: var(--glow-star-md); transform: scale(1); }
+}
+.rating-star-btn,
+#profileRatingButtons button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid var(--default-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-sunken);
+    color: var(--content-secondary);
+    font-family: var(--font-headline);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: none;
+    transition: border-color 150ms ease, color 150ms ease,
+                background-color 150ms ease, box-shadow 150ms ease;
+}
+.rating-star-btn:hover:not(:disabled),
+#profileRatingButtons button:hover:not(:disabled) {
+    border-color: var(--nebula);
+    color: var(--nebula);
+    box-shadow: var(--glow-nebula-sm);
+}
+.rating-star-btn.btn-warning,
+.rating-star-btn.btn-warning:hover,
+#profileRatingButtons button.btn-warning,
+#profileRatingButtons button.btn-warning:hover {
+    background-color: var(--star);
+    border-color: var(--star);
+    color: var(--deep-space);
+    box-shadow: var(--glow-star-md);
+    animation: star-burst 400ms ease-out;
+}
+
+/* =========================================================
+   Responsive layout & generous tap targets
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .navbar .container {
+        flex-wrap: wrap;
+        gap: var(--sp-2);
+    }
+    .navbar .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .hero-panel {
+        padding: var(--sp-5) var(--sp-4);
+    }
+    .photo-thumb {
+        height: 200px;
+    }
+}
+
+@media (max-width: 575px) {
+    /* Reference Do/Don't #7: generous touch targets on small screens */
+    .btn, .btn-sm,
+    .navbar .nav-profile-link,
+    [data-toggle-comments] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    a.btn.btn-link.p-0 {
+        min-height: 44px;
+    }
+    .rating-star-btn,
+    #profileRatingButtons button {
+        width: 44px;
+        height: 44px;
+    }
+    .card-body {
+        padding: var(--sp-4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
