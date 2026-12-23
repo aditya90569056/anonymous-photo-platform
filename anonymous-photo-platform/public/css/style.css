@@ -252,7 +252,7 @@ a:hover { color: var(--content-secondary); }
     box-shadow: none;
     cursor: pointer;
     transition: background-color 150ms ease, border-color 150ms ease,
-                color 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+                filter 150ms ease, box-shadow 150ms ease;
 }
 .btn-sm {
     height: 32px;
@@ -784,8 +784,11 @@ a.btn.btn-link.p-0 {
 
 @media (max-width: 575px) {
     /* Reference Do/Don't #7: generous touch targets on small screens */
-    .btn, .btn-sm {
+    .btn, .btn-sm,
+    .navbar .nav-profile-link,
+    [data-toggle-comments] {
         min-height: 44px;
+        min-width: 44px;
     }
     a.btn.btn-link.p-0 {
         min-height: 44px;

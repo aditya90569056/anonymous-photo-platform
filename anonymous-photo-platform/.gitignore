@@ -1,5 +1,11 @@
 ﻿node_modules/
-.env
+.env*
+!.env.example
 .DS_Store
 Thumbs.db
 npm-debug.log*
+
+# Local verification / phase documentation (not published)
+TEST_REPORT.md
+PHASE*_REPORT.md
+PHASE*_DESIGN_PLAN.md
