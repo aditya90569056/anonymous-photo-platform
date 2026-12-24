@@ -17,37 +17,35 @@
         rel="stylesheet"
     >
     <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
 </head>
 <body>
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/">RateMyMate</a>
-
-            <div class="nav-links">
-                <span id="visitorId" class="text-light small">Loading visitor...</span>
-                <a href="/search.html" class="btn btn-outline-light btn-sm">Search</a>
-                <a id="myProfileLink" href="/profile.html" class="btn btn-outline-light btn-sm">My Profile</a>
-                <a href="/upload.html" class="btn btn-primary btn-sm">Upload Photo</a>
-            </div>
-        </div>
-    </nav>
+    <div id="siteNav"></div>
 
     <main class="container py-5">
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <div id="pageMessage" class="alert d-none" role="alert"></div>
 
-                <div class="card shadow-sm border-0 mb-4">
+                <div class="card shadow-sm border-0 mb-4 profile-hero">
                     <div class="card-body p-4">
-                        <p class="text-uppercase text-secondary small mb-2">Public profile</p>
-                        <h1 id="profileName" class="mb-1">Loading profile...</h1>
-                        <p class="text-secondary mb-3">
-                            Public ID: <strong id="profilePublicId" class="visitor-id-chip">-</strong>
-                            <a id="reportProfileLink" href="#" class="btn btn-link btn-sm p-0 text-secondary ms-2 d-none">Report profile</a>
-                        </p>
-                        <p class="text-secondary mb-0">
-                            Member since: <span id="profileCreatedAt">-</span>
-                        </p>
+                        <div class="profile-hero-top">
+                            <div id="profileAvatar" class="profile-avatar" aria-hidden="true">✦</div>
+                            <div class="profile-identity">
+                                <p class="text-uppercase text-secondary small mb-2">Public profile</p>
+                                <h1 id="profileName" class="mb-1">Loading profile...</h1>
+                                <div class="profile-meta">
+                                    <span>Public ID:</span>
+                                    <strong id="profilePublicId" class="visitor-id-chip">-</strong>
+                                    <a id="reportProfileLink" href="#" class="btn btn-link btn-sm p-0 text-secondary d-none">Report profile</a>
+                                </div>
+                                <p class="text-secondary small mt-2 mb-0">
+                                    Member since: <span id="profileCreatedAt">-</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div id="profileBadges" class="badge-row mt-3"></div>
+                        <div id="profileStats" class="stat-grid"></div>
                     </div>
                 </div>
 
@@ -126,6 +124,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/supabase.js"></script>
+    <script src="/js/nav.js"></script>
+    <script src="/js/notifications.js"></script>
     <script src="/js/auth.js"></script>
     <script src="/js/comments.js"></script>
     <script src="/js/profile.js"></script>

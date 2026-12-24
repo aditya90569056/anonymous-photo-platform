@@ -259,13 +259,29 @@ function onReady(fn) {
     }
 }
 
+// Shared photo-card helpers for other pages (Explore, Leaderboards).
+window.AppFeed = {
+    reportLink,
+    photoPublicUrl,
+    formatDate,
+    renderStarsSummary,
+    renderRatingButtons,
+    createPhotoCard,
+    handleRatingClick,
+    handleToggleComments,
+    loadFeed
+};
+
 onReady(async () => {
+    const feedEl = document.getElementById("photoFeed");
+    if (!feedEl) return;
+
     await window.AppAuth.initializeVisitor();
 
-    document.getElementById("photoFeed").addEventListener("click", handleRatingClick);
-    document.getElementById("photoFeed").addEventListener("click", handleToggleComments);
-    document.getElementById("refreshFeedBtn").addEventListener("click", () => loadFeed({ reset: true }));
-    document.getElementById("loadMoreBtn").addEventListener("click", () => loadFeed({ reset: false }));
+    feedEl.addEventListener("click", handleRatingClick);
+    feedEl.addEventListener("click", handleToggleComments);
+    document.getElementById("refreshFeedBtn")?.addEventListener("click", () => loadFeed({ reset: true }));
+    document.getElementById("loadMoreBtn")?.addEventListener("click", () => loadFeed({ reset: false }));
 
     await loadFeed({ reset: true });
 });

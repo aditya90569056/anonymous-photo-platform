@@ -40,10 +40,62 @@ function renderProfile(profile, isOwnProfile) {
     document.getElementById("profileCreatedAt").textContent = formatDate(profile.created_at);
     document.title = `${profile.display_name} (${profile.public_id}) - RateMyMate`;
 
+    const avatar = document.getElementById("profileAvatar");
+    if (avatar) {
+        const words = String(profile.display_name || "").trim().split(/\s+/).filter(Boolean);
+        avatar.textContent = words.length >= 2
+            ? (words[0][0] + words[1][0]).toUpperCase()
+            : String(profile.display_name || "✦").slice(0, 2).toUpperCase();
+    }
+
     const reportLinkEl = document.getElementById("reportProfileLink");
     if (reportLinkEl) {
         reportLinkEl.href = reportLink("profile", profile.public_id);
         reportLinkEl.classList.toggle("d-none", !!isOwnProfile);
+    }
+}
+
+function renderProfileHighlights(data) {
+    const esc = window.AppAuth.escapeHtml;
+    const badgesEl = document.getElementById("profileBadges");
+    const statsEl = document.getElementById("profileStats");
+    if (!badgesEl || !statsEl || !data) return;
+
+    badgesEl.innerHTML = (data.badges || []).map((badge) => `
+        <span class="badge-chip" data-tone="${esc(badge.tone || "nebula")}">
+            <span aria-hidden="true">${esc(badge.icon || "✦")}</span>
+            <span>${esc(badge.label)}</span>
+        </span>
+    `).join("");
+
+    const stats = data.stats || {};
+    const tiles = [
+        { value: stats.photo_count ?? 0, label: "Photos" },
+        { value: stats.photo_average_rating !== null && stats.photo_average_rating !== undefined
+            ? `★ ${Number(stats.photo_average_rating).toFixed(1)}` : "—", label: "Photo rating" },
+        { value: stats.presentation_average_rating !== null && stats.presentation_average_rating !== undefined
+            ? `★ ${Number(stats.presentation_average_rating).toFixed(1)}` : "—", label: "Profile feedback" },
+        { value: stats.comment_count ?? 0, label: "Comments" }
+    ];
+
+    statsEl.innerHTML = tiles.map((tile) => `
+        <div class="stat-tile">
+            <span class="stat-value">${esc(tile.value)}</span>
+            <span class="stat-label">${esc(tile.label)}</span>
+        </div>
+    `).join("");
+}
+
+async function loadProfileHighlights(publicId) {
+    try {
+        const data = await window.AppAuth.authFetch(
+            `/api/discover/profiles/${encodeURIComponent(publicId)}`,
+            { method: "GET" }
+        );
+        renderProfileHighlights(data);
+    } catch (error) {
+        console.error("Profile highlights failed:", error);
+        // Existing profile features remain fully functional without highlights.
     }
 }
 
@@ -255,7 +307,10 @@ async function loadProfilePage() {
             setupNicknameForm(result.profile);
         }
 
-        await loadProfileRating(result.profile.public_id);
+        await Promise.all([
+            loadProfileHighlights(result.profile.public_id),
+            loadProfileRating(result.profile.public_id)
+        ]);
         await loadProfilePhotos(result.profile.public_id);
 
         window.AppComments.mountComments(

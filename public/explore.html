@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - RateMyMate</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Space+Mono&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+</head>
+<body>
+    <div id="siteNav"></div>
+
+    <main class="container py-5">
+        <header class="v2-page-header">
+            <div>
+                <p class="text-uppercase small mb-1 v2-muted">Community highlights</p>
+                <h1 class="mb-0">Explore RateMyMate</h1>
+                <p>Discover trending photos and visitors making the community lively.</p>
+            </div>
+            <button id="refreshExploreBtn" type="button" class="btn btn-outline-secondary btn-sm">Refresh</button>
+        </header>
+
+        <div id="exploreMessage" class="alert d-none" role="alert"></div>
+
+        <section class="v2-section">
+            <div class="section-heading">
+                <div>
+                    <h2 class="mb-1">Trending photos</h2>
+                    <p class="small mb-0 v2-muted">Rated, discussed, and recently shared.</p>
+                </div>
+                <a href="/" class="btn btn-outline-primary btn-sm">See latest feed</a>
+            </div>
+            <div id="trendingPhotos" class="row g-4">
+                <div class="text-secondary">Loading trending photos...</div>
+            </div>
+        </section>
+
+        <section class="v2-section">
+            <div class="section-heading">
+                <div>
+                    <h2 class="mb-1">Popular profiles</h2>
+                    <p class="small mb-0 v2-muted">Active visitors rated by the community.</p>
+                </div>
+                <a href="/leaderboard.html" class="btn btn-outline-primary btn-sm">View leaderboards</a>
+            </div>
+            <div id="popularProfiles" class="row g-4">
+                <div class="text-secondary">Loading popular profiles...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase.js"></script>
+    <script src="/js/nav.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/comments.js"></script>
+    <script src="/js/feed.js"></script>
+    <script src="/js/explore.js"></script>
+</body>
+</html>
